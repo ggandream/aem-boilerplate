@@ -9,12 +9,6 @@ export default function decorate(block) {
     const btnLabel = cta.textContent;
     cta.replaceWith(btn);
     btn.textContent = btnLabel;
-
-    if (btn) {
-      btn.addEventListener('click', () => {
-        block.firstElementChild.classList.add('flip');
-      });
-    }
   });
 
   const backButtons = block.querySelectorAll(
@@ -40,7 +34,7 @@ export default function decorate(block) {
 
   block.insertAdjacentElement('afterbegin', listCardsEl);
 
-  cardsDiv.forEach((cardDiv) => {
+  cardsDiv.forEach(() => {
     const cardEl = document.createElement('li');
     cardEl.classList.add('card');
     listCardsEl.insertAdjacentElement('afterbegin', cardEl);
@@ -50,5 +44,10 @@ export default function decorate(block) {
   const cards = block.querySelectorAll(':scope > ul > li');
   cards.forEach((card, i) => {
     card.insertAdjacentElement('afterbegin', cardsDiv[i]);
+  });
+  listCard.addEventListener('click', (e) => {
+    if (e.target.matches('.btn')) {
+      e.target.parentElement.parentElement.parentElement.classList.add('flip');
+    }
   });
 }
