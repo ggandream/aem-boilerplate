@@ -18,11 +18,36 @@
         transform-style: preserve-3d;
         transition: all 0.5s ease-out;
         width: 25%;
+        height: 496px;
+        position: relative;
+    }
+
+    .card > div {
+        transform-style: preserve-3d;
+        height: 100%;
+        width: 100%;
     }
 
     .card div:first-child img {
         border-radius: 10px 10px 0 0;
-        height: 160px;
+        height: 180px;
+        width: 100%;
+        object-fit: cover;
+        vertical-align: top;
+    }
+
+    .card div:first-child p:has(.icon) {
+        height: 180px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin: 0;
+    }
+
+    .icon {
+        height: 100%;
+        width:fit-content;
+        display: block;
     }
 
     .card div:nth-child(2 of div) {
@@ -32,9 +57,11 @@
         padding: 22px 18px;
         font-size: 1rem;
 
+        /* stylelint-disable-next-line no-descending-specificity */
         p:has(em) {
             font-size: 0.656rem;
             width: fit-content;
+            height: 28px;
             text-align: end;
             display: flex;
             align-items: center;
@@ -52,10 +79,11 @@
         p:nth-child(3) {
             display: -webkit-box;
             -webkit-box-orient: vertical;
-            -webkit-line-clamp: 6;
-            line-clamp: 6;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
             overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.8;
+            margin-bottom: 50px;
         }
 
         p:first-child:has(strong) {
@@ -92,6 +120,12 @@
         padding: 22px 18px;
     }
 
+    /* stylelint-disable-next-line no-descending-specificity */
+    .card div:nth-child(3 of div) > p {
+        margin: 10px 0;
+        height: 374px;
+    }
+
     .btn {
         width: 100%;
         display: flex;
@@ -119,3 +153,9 @@
         transform: rotateY(180deg);
     }
 }
+
+/* .toggle-card.tile{
+    p:nth-child(3 of p){
+        display: none;
+    }
+} */
