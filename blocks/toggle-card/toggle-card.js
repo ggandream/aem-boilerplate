@@ -5,10 +5,9 @@ export default async function decorate(block) {
     const cardJson = await fetch(link);
     const cardsData = await cardJson.json();
 
-
     const cardHTML = `<div>
-                      ${cardsData[i].front.title}
-                      </div>`
+                      ${cardsData}
+                      </div>`;
   }
 
   const ctas = block.querySelectorAll(
