@@ -5,9 +5,26 @@ export default async function decorate(block) {
     const cardJson = await fetch(link);
     const cardsData = await cardJson.json();
 
-    const cardHTML = `<div>
-                      ${cardsData}
-                      </div>`;
+    block.firstElementChild.remove();
+
+    const cardsHTML = cardsData.map((data) => `
+            <div>
+              <div>
+                <picture><img loading='lazy' alt='${data.image.alt}' src='${data.image.src}' width='${data.image.width}' height='${data.image.height}'></picture>
+              </div>
+              <div>
+                <p><strong>${data.front.title}</strong></p>
+                <p><em>${data.front.tag}</em></p>
+                <p>${data.front.description}</p>
+                <p><strong>${data.front.ctaLabel}</strong></p>
+              </div>
+              <div>
+                <p>${data.back.description}</p>
+                <p><strong>${data.back.ctaLabel}</strong></p>
+              </div>
+            </div>`).join(' ');
+
+    block.insertAdjacentHTML('beforeend', cardsHTML);
   }
 
   const ctas = block.querySelectorAll(
